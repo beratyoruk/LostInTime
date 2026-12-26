@@ -1,0 +1,40 @@
+# Derleme çıktıları
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+TestResults/
+
+# Visual Studio / Rider / VS Code kişisel ayarları
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.rsuser
+
+# Oyuncu verileri: hesaplar, skorlar, kayıtlar (program ilk açılışta yeniden oluşturur)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+SaveGame*.json
+GameLog.txt
+*.tmp
+
+# Gizli anahtarlar
+*.pfx
+*.snk
+.env
+secrets.json
+
+# Blender ve Python geçici dosyaları
+*.blend1
+*.blend2
+__pycache__/
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store

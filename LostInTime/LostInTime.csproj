@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Bilgisayarda .NET 8 yoksa oyun daha yeni bir .NET (ör. .NET 10) üzerinde de çalışır. -->
+    <RollForward>Major</RollForward>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WPF yalnızca ses seviyesi ayarlanabilen MediaPlayer sınıfı için açıktır (SoundService). -->
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LostInTime</RootNamespace>
+    <AssemblyName>LostInTime</AssemblyName>
+    <Product>LOST IN TIME - Zamanın İçinde Kaybolan</Product>
+    <Version>2.0.0</Version>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WPF açıkken System.IO otomatik eklenmediği için burada eklenir. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <!-- Görseller, sesler ve başlangıç verileri exe'nin yanına kopyalanır. -->
+  <ItemGroup>
+    <None Remove="Assets\**" />
+    <None Remove="Data\**" />
+    <Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Data\Puzzles.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Data\Settings.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Puzzles.json silinirse oyun bu gömülü kopyadan yeniden oluşturur. -->
+    <EmbeddedResource Include="Data\Puzzles.json" LogicalName="Puzzles.json" />
+  </ItemGroup>
+
+</Project>
