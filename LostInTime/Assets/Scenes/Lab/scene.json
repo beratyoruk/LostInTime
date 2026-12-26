@@ -1,0 +1,177 @@
+{
+ "PixelsPerUnit": 160,
+ "Sprites": {
+  "mirror": {
+   "File": "mirror.png",
+   "Width": 224,
+   "Height": 224,
+   "Frames": 24,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 112,
+   "AnchorY": 167,
+   "Fps": 60
+  },
+  "splitter": {
+   "File": "splitter.png",
+   "Width": 224,
+   "Height": 224,
+   "Frames": 24,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 112,
+   "AnchorY": 167,
+   "Fps": 60
+  },
+  "emitter": {
+   "File": "emitter.png",
+   "Width": 224,
+   "Height": 208,
+   "Frames": 1,
+   "Rows": [
+    "Right",
+    "Up",
+    "Left",
+    "Down"
+   ],
+   "AnchorX": 112,
+   "AnchorY": 154,
+   "Fps": 12
+  },
+  "orb": {
+   "File": "orb.png",
+   "Width": 208,
+   "Height": 208,
+   "Frames": 16,
+   "Rows": [
+    "Off",
+    "Lit"
+   ],
+   "AnchorX": 104,
+   "AnchorY": 154,
+   "Fps": 12
+  },
+  "crystal": {
+   "File": "crystal.png",
+   "Width": 224,
+   "Height": 224,
+   "Frames": 1,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 112,
+   "AnchorY": 165,
+   "Fps": 12
+  },
+  "bridge": {
+   "File": "bridge.png",
+   "Width": 272,
+   "Height": 176,
+   "Frames": 1,
+   "Rows": [
+    "x",
+    "y"
+   ],
+   "AnchorX": 136,
+   "AnchorY": 81,
+   "Fps": 12
+  },
+  "drone": {
+   "File": "drone.png",
+   "Width": 176,
+   "Height": 128,
+   "Frames": 6,
+   "Rows": [
+    "0",
+    "1"
+   ],
+   "AnchorX": 88,
+   "AnchorY": 64,
+   "Fps": 24
+  }
+ },
+ "Loops": {
+  "reactor": {
+   "File": "reactor.jpg",
+   "X": 1600,
+   "Y": 145,
+   "Width": 640,
+   "Height": 640,
+   "Frames": 24,
+   "Columns": 6,
+   "Fps": 12
+  }
+ },
+ "Background": {
+  "File": "background.jpg",
+  "CenterX": 0.0,
+  "CenterY": 2.7
+ },
+ "Decor": [
+  {
+   "Sprite": "drone",
+   "Row": 0,
+   "X": -13.2,
+   "Y": 1.8,
+   "Z": 2.8,
+   "Bob": 0.22,
+   "Period": 4.07
+  },
+  {
+   "Sprite": "drone",
+   "Row": 1,
+   "X": -4.4,
+   "Y": 4.0,
+   "Z": 2.4,
+   "Bob": 0.22,
+   "Period": 5.91
+  },
+  {
+   "Sprite": "drone",
+   "Row": 0,
+   "X": -9.5,
+   "Y": -4.4,
+   "Z": 0.6,
+   "Bob": 0.22,
+   "Period": 3.82
+  },
+  {
+   "Sprite": "drone",
+   "Row": 1,
+   "X": 4.8,
+   "Y": 3.6,
+   "Z": 1.4,
+   "Bob": 0.22,
+   "Period": 5.26
+  },
+  {
+   "Sprite": "drone",
+   "Row": 0,
+   "X": -4.6,
+   "Y": 12.6,
+   "Z": 2.8,
+   "Bob": 0.22,
+   "Period": 3.71
+  },
+  {
+   "Sprite": "drone",
+   "Row": 1,
+   "X": 3.6,
+   "Y": 14.0,
+   "Z": 1.6,
+   "Bob": 0.22,
+   "Period": 4.12
+  },
+  {
+   "Sprite": "drone",
+   "Row": 0,
+   "X": -3.8,
+   "Y": -5.0,
+   "Z": -0.4,
+   "Bob": 0.22,
+   "Period": 6.0
+  }
+ ]
+}

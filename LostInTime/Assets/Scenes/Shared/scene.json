@@ -1,0 +1,31 @@
+{
+ "PixelsPerUnit": 160,
+ "Sprites": {
+  "portal": {
+   "File": "portal.png",
+   "Width": 352,
+   "Height": 432,
+   "Frames": 24,
+   "Rows": [
+    "x",
+    "y"
+   ],
+   "AnchorX": 176,
+   "AnchorY": 361,
+   "Fps": 16
+  },
+  "flame": {
+   "File": "flame.png",
+   "Width": 80,
+   "Height": 112,
+   "Frames": 16,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 40,
+   "AnchorY": 80,
+   "Fps": 14
+  }
+ },
+ "Loops": {}
+}

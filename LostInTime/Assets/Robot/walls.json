@@ -1,0 +1,60 @@
+{
+ "PixelsPerUnit": 160,
+ "Sprites": {
+  "idle_wallx": {
+   "File": "idle_wallx.png",
+   "Width": 368,
+   "Height": 368,
+   "Frames": 24,
+   "Rows": [
+    "camera"
+   ],
+   "AnchorX": 114,
+   "AnchorY": 149,
+   "Fps": 12
+  },
+  "walk_wallx": {
+   "File": "walk_wallx.png",
+   "Width": 368,
+   "Height": 368,
+   "Frames": 12,
+   "Rows": [
+    "+y",
+    "-y",
+    "+z",
+    "-z"
+   ],
+   "AnchorX": 114,
+   "AnchorY": 149,
+   "Fps": 16
+  },
+  "idle_wally": {
+   "File": "idle_wally.png",
+   "Width": 368,
+   "Height": 368,
+   "Frames": 24,
+   "Rows": [
+    "camera"
+   ],
+   "AnchorX": 254,
+   "AnchorY": 149,
+   "Fps": 12
+  },
+  "walk_wally": {
+   "File": "walk_wally.png",
+   "Width": 368,
+   "Height": 368,
+   "Frames": 12,
+   "Rows": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+   ],
+   "AnchorX": 254,
+   "AnchorY": 149,
+   "Fps": 16
+  }
+ },
+ "Loops": {}
+}

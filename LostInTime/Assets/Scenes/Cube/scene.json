@@ -1,0 +1,179 @@
+{
+ "PixelsPerUnit": 160,
+ "Sprites": {
+  "disc_floor": {
+   "File": "disc_floor.png",
+   "Width": 232,
+   "Height": 136,
+   "Frames": 24,
+   "Rows": [
+    "Straight",
+    "Corner",
+    "Tee",
+    "Cross",
+    "StraightLit",
+    "CornerLit",
+    "TeeLit",
+    "CrossLit"
+   ],
+   "AnchorX": 116,
+   "AnchorY": 75,
+   "Fps": 60
+  },
+  "disc_left": {
+   "File": "disc_left.png",
+   "Width": 160,
+   "Height": 208,
+   "Frames": 24,
+   "Rows": [
+    "Straight",
+    "Corner",
+    "Tee",
+    "Cross",
+    "StraightLit",
+    "CornerLit",
+    "TeeLit",
+    "CrossLit"
+   ],
+   "AnchorX": 74,
+   "AnchorY": 101,
+   "Fps": 60
+  },
+  "disc_right": {
+   "File": "disc_right.png",
+   "Width": 160,
+   "Height": 208,
+   "Frames": 24,
+   "Rows": [
+    "Straight",
+    "Corner",
+    "Tee",
+    "Cross",
+    "StraightLit",
+    "CornerLit",
+    "TeeLit",
+    "CrossLit"
+   ],
+   "AnchorX": 86,
+   "AnchorY": 101,
+   "Fps": 60
+  },
+  "hatch": {
+   "File": "hatch.png",
+   "Width": 304,
+   "Height": 352,
+   "Frames": 16,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 152,
+   "AnchorY": 176,
+   "Fps": 16
+  },
+  "hatch_open": {
+   "File": "hatch_open.png",
+   "Width": 304,
+   "Height": 352,
+   "Frames": 24,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 152,
+   "AnchorY": 176,
+   "Fps": 16
+  },
+  "minicube": {
+   "File": "minicube.png",
+   "Width": 144,
+   "Height": 144,
+   "Frames": 24,
+   "Rows": [
+    "0",
+    "1"
+   ],
+   "AnchorX": 72,
+   "AnchorY": 72,
+   "Fps": 8
+  }
+ },
+ "Loops": {},
+ "Background": {
+  "File": "background.jpg",
+  "CenterX": 4.525,
+  "CenterY": 2.55
+ },
+ "Decor": [
+  {
+   "Sprite": "minicube",
+   "Row": 0,
+   "X": -3.0,
+   "Y": 0.6,
+   "Z": 3.6,
+   "Bob": 0.21,
+   "Period": 5.41
+  },
+  {
+   "Sprite": "minicube",
+   "Row": 1,
+   "X": -3.4,
+   "Y": 3.4,
+   "Z": 6.2,
+   "Bob": 0.25,
+   "Period": 5.62
+  },
+  {
+   "Sprite": "minicube",
+   "Row": 0,
+   "X": 2.0,
+   "Y": 10.2,
+   "Z": 5.6,
+   "Bob": 0.17,
+   "Period": 6.61
+  },
+  {
+   "Sprite": "minicube",
+   "Row": 1,
+   "X": 8.6,
+   "Y": 8.0,
+   "Z": 1.0,
+   "Bob": 0.38,
+   "Period": 8.2
+  },
+  {
+   "Sprite": "minicube",
+   "Row": 0,
+   "X": 9.0,
+   "Y": 2.0,
+   "Z": -1.0,
+   "Bob": 0.34,
+   "Period": 5.89
+  },
+  {
+   "Sprite": "minicube",
+   "Row": 1,
+   "X": 3.0,
+   "Y": -3.0,
+   "Z": -0.4,
+   "Bob": 0.28,
+   "Period": 6.11
+  },
+  {
+   "Sprite": "minicube",
+   "Row": 0,
+   "X": -1.8,
+   "Y": -2.6,
+   "Z": 1.6,
+   "Bob": 0.19,
+   "Period": 5.42
+  },
+  {
+   "Sprite": "minicube",
+   "Row": 1,
+   "X": 6.4,
+   "Y": 10.8,
+   "Z": 3.4,
+   "Bob": 0.2,
+   "Period": 8.71
+  }
+ ]
+}

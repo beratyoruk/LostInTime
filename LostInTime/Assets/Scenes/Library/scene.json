@@ -1,0 +1,222 @@
+{
+ "PixelsPerUnit": 160,
+ "Sprites": {
+  "book": {
+   "File": "book.png",
+   "Width": 288,
+   "Height": 256,
+   "Frames": 12,
+   "Rows": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "AnchorX": 144,
+   "AnchorY": 190,
+   "Fps": 24
+  },
+  "pedestal": {
+   "File": "pedestal.png",
+   "Width": 272,
+   "Height": 224,
+   "Frames": 1,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 136,
+   "AnchorY": 147,
+   "Fps": 12
+  },
+  "bridge": {
+   "File": "bridge.png",
+   "Width": 288,
+   "Height": 192,
+   "Frames": 3,
+   "Rows": [
+    "x",
+    "y"
+   ],
+   "AnchorX": 144,
+   "AnchorY": 78,
+   "Fps": 12
+  },
+  "floating": {
+   "File": "floating.png",
+   "Width": 192,
+   "Height": 176,
+   "Frames": 1,
+   "Rows": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "AnchorX": 96,
+   "AnchorY": 88,
+   "Fps": 12
+  }
+ },
+ "Loops": {},
+ "Decor": [
+  {
+   "Sprite": "flame",
+   "X": -12.3,
+   "Y": 1.7,
+   "Z": 3.364
+  },
+  {
+   "Sprite": "flame",
+   "X": -10.9,
+   "Y": 3.3,
+   "Z": 2.91
+  },
+  {
+   "Sprite": "flame",
+   "X": -10.65,
+   "Y": 3.25,
+   "Z": 2.81
+  },
+  {
+   "Sprite": "flame",
+   "X": -3.3,
+   "Y": 1.7,
+   "Z": 3.18
+  },
+  {
+   "Sprite": "flame",
+   "X": -1.9,
+   "Y": 3.3,
+   "Z": 2.71
+  },
+  {
+   "Sprite": "flame",
+   "X": -1.65,
+   "Y": 3.25,
+   "Z": 2.61
+  },
+  {
+   "Sprite": "flame",
+   "X": -3.3,
+   "Y": 10.7,
+   "Z": 2.794
+  },
+  {
+   "Sprite": "flame",
+   "X": -1.9,
+   "Y": 12.3,
+   "Z": 3.31
+  },
+  {
+   "Sprite": "flame",
+   "X": -1.65,
+   "Y": 12.25,
+   "Z": 3.21
+  },
+  {
+   "Sprite": "floating",
+   "Row": 0,
+   "X": -4.4,
+   "Y": 3.2,
+   "Z": 1.6,
+   "Bob": 0.16,
+   "Period": 5.87
+  },
+  {
+   "Sprite": "floating",
+   "Row": 1,
+   "X": -4.6,
+   "Y": 1.4,
+   "Z": 0.4,
+   "Bob": 0.16,
+   "Period": 6.23
+  },
+  {
+   "Sprite": "floating",
+   "Row": 2,
+   "X": -3.4,
+   "Y": 5.6,
+   "Z": 1.4,
+   "Bob": 0.16,
+   "Period": 6.39
+  },
+  {
+   "Sprite": "floating",
+   "Row": 3,
+   "X": -9.6,
+   "Y": 5.6,
+   "Z": 1.6,
+   "Bob": 0.16,
+   "Period": 6.83
+  },
+  {
+   "Sprite": "floating",
+   "Row": 0,
+   "X": -5.4,
+   "Y": 11.2,
+   "Z": 1.7,
+   "Bob": 0.16,
+   "Period": 6.22
+  },
+  {
+   "Sprite": "floating",
+   "Row": 1,
+   "X": -14.4,
+   "Y": 0.4,
+   "Z": 0.8,
+   "Bob": 0.16,
+   "Period": 6.77
+  },
+  {
+   "Sprite": "floating",
+   "Row": 2,
+   "X": -12.6,
+   "Y": -3.6,
+   "Z": -1.2,
+   "Bob": 0.16,
+   "Period": 4.09
+  },
+  {
+   "Sprite": "floating",
+   "Row": 3,
+   "X": 4.6,
+   "Y": 4.4,
+   "Z": -0.6,
+   "Bob": 0.16,
+   "Period": 5.4
+  },
+  {
+   "Sprite": "floating",
+   "Row": 0,
+   "X": 4.8,
+   "Y": 10.6,
+   "Z": -0.8,
+   "Bob": 0.16,
+   "Period": 6.83
+  },
+  {
+   "Sprite": "floating",
+   "Row": 1,
+   "X": -4.8,
+   "Y": -4.2,
+   "Z": -0.8,
+   "Bob": 0.16,
+   "Period": 5.95
+  },
+  {
+   "Sprite": "floating",
+   "Row": 2,
+   "X": 0.6,
+   "Y": 15.2,
+   "Z": 1.2,
+   "Bob": 0.16,
+   "Period": 6.7
+  }
+ ],
+ "Background": {
+  "File": "background.jpg",
+  "CenterX": 0.0,
+  "CenterY": 2.7
+ }
+}

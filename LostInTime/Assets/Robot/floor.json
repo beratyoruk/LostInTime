@@ -1,0 +1,72 @@
+{
+ "PixelsPerUnit": 160,
+ "Sprites": {
+  "idle": {
+   "File": "idle.png",
+   "Width": 288,
+   "Height": 352,
+   "Frames": 36,
+   "Rows": [
+    "camera"
+   ],
+   "AnchorX": 144,
+   "AnchorY": 262,
+   "Fps": 12
+  },
+  "walk": {
+   "File": "walk.png",
+   "Width": 288,
+   "Height": 352,
+   "Frames": 12,
+   "Rows": [
+    "+x",
+    "-x",
+    "+y",
+    "-y"
+   ],
+   "AnchorX": 144,
+   "AnchorY": 262,
+   "Fps": 16
+  },
+  "push": {
+   "File": "push.png",
+   "Width": 288,
+   "Height": 352,
+   "Frames": 12,
+   "Rows": [
+    "+x",
+    "-x",
+    "+y",
+    "-y"
+   ],
+   "AnchorX": 144,
+   "AnchorY": 262,
+   "Fps": 14
+  },
+  "happy": {
+   "File": "happy.png",
+   "Width": 288,
+   "Height": 416,
+   "Frames": 20,
+   "Rows": [
+    "camera"
+   ],
+   "AnchorX": 144,
+   "AnchorY": 316,
+   "Fps": 20
+  },
+  "sad": {
+   "File": "sad.png",
+   "Width": 288,
+   "Height": 352,
+   "Frames": 12,
+   "Rows": [
+    "camera"
+   ],
+   "AnchorX": 144,
+   "AnchorY": 262,
+   "Fps": 8
+  }
+ },
+ "Loops": {}
+}

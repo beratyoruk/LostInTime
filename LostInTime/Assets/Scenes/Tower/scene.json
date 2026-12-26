@@ -1,0 +1,183 @@
+{
+ "PixelsPerUnit": 160,
+ "Sprites": {
+  "gearS": {
+   "File": "gearS.png",
+   "Width": 240,
+   "Height": 168,
+   "Frames": 24,
+   "Rows": [
+    "Brass",
+    "Motor"
+   ],
+   "AnchorX": 106,
+   "AnchorY": 106,
+   "Fps": 24
+  },
+  "gearM": {
+   "File": "gearM.png",
+   "Width": 416,
+   "Height": 256,
+   "Frames": 24,
+   "Rows": [
+    "Brass",
+    "Motor",
+    "Target"
+   ],
+   "AnchorX": 194,
+   "AnchorY": 150,
+   "Fps": 24
+  },
+  "gearL": {
+   "File": "gearL.png",
+   "Width": 576,
+   "Height": 336,
+   "Frames": 24,
+   "Rows": [
+    "Brass"
+   ],
+   "AnchorX": 274,
+   "AnchorY": 190,
+   "Fps": 24
+  },
+  "peg": {
+   "File": "peg.png",
+   "Width": 112,
+   "Height": 128,
+   "Frames": 1,
+   "Rows": [
+    "default"
+   ],
+   "AnchorX": 56,
+   "AnchorY": 86,
+   "Fps": 12
+  },
+  "bridge": {
+   "File": "bridge.png",
+   "Width": 272,
+   "Height": 192,
+   "Frames": 1,
+   "Rows": [
+    "x",
+    "y"
+   ],
+   "AnchorX": 136,
+   "AnchorY": 82,
+   "Fps": 12
+  },
+  "minigear": {
+   "File": "minigear.png",
+   "Width": 160,
+   "Height": 160,
+   "Frames": 12,
+   "Rows": [
+    "0",
+    "1",
+    "2"
+   ],
+   "AnchorX": 80,
+   "AnchorY": 80,
+   "Fps": 12
+  }
+ },
+ "Loops": {
+  "clock": {
+   "File": "clock.jpg",
+   "X": 1640,
+   "Y": 437,
+   "Width": 560,
+   "Height": 500,
+   "Frames": 30,
+   "Columns": 6,
+   "Fps": 12
+  }
+ },
+ "Background": {
+  "File": "background.jpg",
+  "CenterX": 0.0,
+  "CenterY": 2.7
+ },
+ "Decor": [
+  {
+   "Sprite": "minigear",
+   "Row": 0,
+   "X": -13.4,
+   "Y": 0.4,
+   "Z": 1.6,
+   "Bob": 0.2,
+   "Period": 4.95
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 1,
+   "X": -4.4,
+   "Y": 3.4,
+   "Z": 1.9,
+   "Bob": 0.2,
+   "Period": 6.18
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 2,
+   "X": -9.6,
+   "Y": -4.6,
+   "Z": 0.0,
+   "Bob": 0.2,
+   "Period": 5.48
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 0,
+   "X": 4.7,
+   "Y": 4.4,
+   "Z": 0.4,
+   "Bob": 0.2,
+   "Period": 6.42
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 1,
+   "X": -4.6,
+   "Y": 12.2,
+   "Z": 2.4,
+   "Bob": 0.2,
+   "Period": 6.5
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 2,
+   "X": 4.6,
+   "Y": 12.8,
+   "Z": 0.2,
+   "Bob": 0.2,
+   "Period": 4.26
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 0,
+   "X": -4.4,
+   "Y": -4.2,
+   "Z": -0.8,
+   "Bob": 0.2,
+   "Period": 4.05
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 1,
+   "X": -12.4,
+   "Y": 4.6,
+   "Z": 3.4,
+   "Bob": 0.2,
+   "Period": 7.35
+  },
+  {
+   "Sprite": "minigear",
+   "Row": 2,
+   "X": 1.0,
+   "Y": 14.4,
+   "Z": 2.6,
+   "Bob": 0.2,
+   "Period": 5.04
+  }
+ ]
+}
