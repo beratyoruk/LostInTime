@@ -1,0 +1,116 @@
+[
+  {
+    "LevelId": 1, "StageNumber": 1, "Type": "Memory", "Point": 100, "FastSeconds": 35,
+    "Title": "Fısıldayan Kitaplar",
+    "Instruction": "Kitaplar sırayla parlayacak. İyi izle, sonra aynı sırayla dokun!",
+    "Data": { "Books": 4, "StartLength": 3, "EndLength": 4 }
+  },
+  {
+    "LevelId": 1, "StageNumber": 2, "Type": "Memory", "Point": 150, "FastSeconds": 45,
+    "Title": "Beşinci Ses",
+    "Instruction": "Bir kitap daha uyandı. Sıra uzuyor, seslerini de dinle.",
+    "Data": { "Books": 5, "StartLength": 4, "EndLength": 5 }
+  },
+  {
+    "LevelId": 1, "StageNumber": 3, "Type": "Memory", "Point": 200, "FastSeconds": 55,
+    "Title": "Portalın Anahtarı",
+    "Instruction": "Son sıra portalı açacak. Dikkat, kitaplar artık daha hızlı!",
+    "Data": { "Books": 5, "StartLength": 5, "EndLength": 6 }
+  },
+  {
+    "LevelId": 2, "StageNumber": 1, "Type": "Path", "Point": 100, "FastSeconds": 40,
+    "Title": "Zemin",
+    "Instruction": "Küpün içindeyim! Diskleri çevir, enerjiyi soldaki duvara ulaştır.",
+    "Data": {
+      "Grid": [ "┐─┌┘", "─┐├│", "┌│┘┌", "┬└──" ],
+      "StartCol": 3, "StartRow": 3, "StartSide": "Right",
+      "EndCol": 0, "EndRow": 1, "EndSide": "Left"
+    }
+  },
+  {
+    "LevelId": 2, "StageNumber": 2, "Type": "Path", "Point": 150, "FastSeconds": 60,
+    "Title": "Sol Duvar",
+    "Instruction": "Yerçekimi döndü, artık duvar benim zeminim. Enerjiyi yandaki duvara taşı.",
+    "Data": {
+      "Grid": [ "┐┌┐┘", "├│└─", "┘│┼┌", "─└┐│" ],
+      "StartCol": 2, "StartRow": 3, "StartSide": "Down",
+      "EndCol": 3, "EndRow": 1, "EndSide": "Right"
+    }
+  },
+  {
+    "LevelId": 2, "StageNumber": 3, "Type": "Path", "Point": 200, "FastSeconds": 75,
+    "Title": "Kaçış Kapısı",
+    "Instruction": "Çıkış kapısı tam karşımda! Enerjiyi kapıya ulaştır, buradan kaçalım.",
+    "Data": {
+      "Grid": [ "┘┬##", "┐┴##", "│┌┐│", "└┘└┘" ],
+      "StartCol": 0, "StartRow": 1, "StartSide": "Left",
+      "EndCol": 3, "EndRow": 2, "EndSide": "Up"
+    }
+  },
+  {
+    "LevelId": 3, "StageNumber": 1, "Type": "Laser", "Point": 100, "FastSeconds": 35,
+    "Title": "İlk Işın",
+    "Instruction": "Aynalara dokunup çevir. Lazer, enerji küresine ulaşmalı.",
+    "Data": { "Grid": [ ".O../", ".\\.\\.", ".#...", "..../", ">../." ] }
+  },
+  {
+    "LevelId": 3, "StageNumber": 2, "Type": "Laser", "Point": 150, "FastSeconds": 55,
+    "Title": "Kristal Labirent",
+    "Instruction": "Kristaller ışını kesiyor. Lazeri etraflarından dolaştır.",
+    "Data": { "Grid": [ "v./#.", "../.\\", ".#.#.", "\\./..", "\\O../" ] }
+  },
+  {
+    "LevelId": 3, "StageNumber": 3, "Type": "Laser", "Point": 200, "FastSeconds": 75,
+    "Title": "İkiz Küreler",
+    "Instruction": "Mor prizma ışını ikiye böler. İki küreyi de aynı anda yak!",
+    "Data": { "Grid": [ "#./.O", ".\\.#.", ">.S.\\", ".O#..", ".\\../" ] }
+  },
+  {
+    "LevelId": 4, "StageNumber": 1, "Type": "Push", "Point": 100, "FastSeconds": 45,
+    "Title": "İki Mühür",
+    "Instruction": "Ok tuşlarıyla yürüt beni. Taşları iterek mühürlerin üzerine getirelim.",
+    "Data": { "Grid": [ "..#...", "......", "..#.o.", ".#.$..", ".$....", "@o...E" ] }
+  },
+  {
+    "LevelId": 4, "StageNumber": 2, "Type": "Push", "Point": 150, "FastSeconds": 75,
+    "Title": "Dar Geçit",
+    "Instruction": "Taşları çekemem, yalnızca iterim. Köşeye sıkıştırmamaya dikkat!",
+    "Data": { "Grid": [ "##...E", ".$....", "..$#..", ".#...#", "......", "@o..o." ] }
+  },
+  {
+    "LevelId": 4, "StageNumber": 3, "Type": "Push", "Point": 200, "FastSeconds": 120,
+    "Title": "Üç Muhafız",
+    "Instruction": "Son kapıyı üç mühür koruyor. Önce hangi taş, iyi düşün.",
+    "Data": { "Grid": [ "....#E", "o....o", "..#$.o", "#..$..", "#.$#..", "#...#@" ] }
+  },
+  {
+    "LevelId": 5, "StageNumber": 1, "Type": "Gear", "Point": 100, "FastSeconds": 35,
+    "Title": "İlk Çark",
+    "Instruction": "Dişlileri pimlere tak. Mor motorun gücü altın çarka ulaşsın.",
+    "Data": {
+      "Motor": { "X": 1, "Y": 3, "Size": "M" }, "Target": { "X": 4, "Y": 2, "Size": "M" },
+      "Pegs": [ { "X": 2.5, "Y": 3 }, { "X": 2.5, "Y": 2 }, { "X": 1, "Y": 0.5 }, { "X": 0.5, "Y": 4.5 } ],
+      "Gears": [ "S", "S", "M" ]
+    }
+  },
+  {
+    "LevelId": 5, "StageNumber": 2, "Type": "Gear", "Point": 150, "FastSeconds": 60,
+    "Title": "Doğru Boy",
+    "Instruction": "Her dişli her pime uymaz. Dişler birbirine tam değmeli.",
+    "Data": {
+      "Motor": { "X": 2, "Y": 1, "Size": "S" }, "Target": { "X": 1.5, "Y": 4, "Size": "M" },
+      "Pegs": [ { "X": 2, "Y": 2 }, { "X": 3.5, "Y": 2 }, { "X": 3.5, "Y": 4 }, { "X": 4.5, "Y": 1.5 }, { "X": 0.5, "Y": 0.5 }, { "X": 3.5, "Y": 0.5 } ],
+      "Gears": [ "S", "M", "M", "L" ]
+    }
+  },
+  {
+    "LevelId": 5, "StageNumber": 3, "Type": "Gear", "Point": 200, "FastSeconds": 90,
+    "Title": "Zamanın Kalbi",
+    "Instruction": "Son mekanizma! Zinciri tamamla, büyük saat yeniden çalışsın.",
+    "Data": {
+      "Motor": { "X": 0.5, "Y": 2, "Size": "S" }, "Target": { "X": 4, "Y": 4, "Size": "M" },
+      "Pegs": [ { "X": 0.5, "Y": 1 }, { "X": 2, "Y": 1 }, { "X": 4, "Y": 1 }, { "X": 4, "Y": 2.5 }, { "X": 3, "Y": 1.5 }, { "X": 2, "Y": 2 }, { "X": 0.5, "Y": 3 } ],
+      "Gears": [ "S", "S", "M", "M", "L" ]
+    }
+  }
+]

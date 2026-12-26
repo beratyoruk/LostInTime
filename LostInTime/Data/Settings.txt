@@ -1,0 +1,5 @@
+# LOST IN TIME - Kullanıcı ayarları
+SesSeviyesi=60
+Muzik=Acik
+Tema=Neon Gece
+Bildirimler=Acik
