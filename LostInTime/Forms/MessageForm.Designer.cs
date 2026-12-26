@@ -66,7 +66,7 @@ partial class MessageForm
         // btnCancel
         //
         btnCancel.ButtonStyle = NeonButtonStyle.Secondary;
-        btnCancel.DialogResult = DialogResult.Cancel;
+        btnCancel.DialogResult = DialogResult.No;
         btnCancel.Location = new Point(176, 180);
         btnCancel.Name = "btnCancel";
         btnCancel.Size = new Size(170, 50);
@@ -79,7 +79,6 @@ partial class MessageForm
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         BackgroundShade = 200;
-        CancelButton = btnCancel;
         ClientSize = new Size(536, 248);
         Controls.Add(btnCancel);
         Controls.Add(btnConfirm);

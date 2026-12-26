@@ -26,6 +26,46 @@ public class AuthenticationTests : TestBase
         Assert.Equal("Bu kullanıcı adı zaten alınmış.", Authentication.Register("TEKRAR", "x@test.com", Password, Password));
     }
 
+    [Theory]
+    [InlineData("Ömer", "ömer")]
+    [InlineData("ŞULE", "şule")]
+    [InlineData("Çağla", "ÇAĞLA")]
+    [InlineData("Işıl", "IŞIL")]
+    [InlineData("İrem", "irem")]
+    [InlineData("Berat", "BERAT")]
+    [InlineData("Ali", "ALI")] // İngilizce klavyeyle yazılan büyük I da kabul edilir
+    public void Kullanici_adinda_buyuk_kucuk_harf_farki_yoktur(string name, string otherCase)
+    {
+        User user = CreateUser(name);
+        Assert.Equal(user.UserId, Authentication.Login(otherCase, Password)?.UserId);
+        Assert.Equal("Bu kullanıcı adı zaten alınmış.", Authentication.Register(otherCase, "x@test.com", Password, Password));
+    }
+
+    [Fact]
+    public void Farkli_adlar_ayni_sayilmaz()
+    {
+        CreateUser("Nazlı");
+        Assert.Null(Authentication.Login("Nazli", Password));
+        Assert.NotEqual(CreateUser("Nazli").UserId, Authentication.Login("nazlı", Password)!.UserId);
+    }
+
+    [Fact]
+    public void Onceden_ayri_acilmis_benzer_adli_hesaplara_girilebilir()
+    {
+        const string otherPassword = "Baska1234!";
+        User first = CreateUser("Ömer");
+        using (SqliteConnection connection = DatabaseManager.OpenConnection())
+            DatabaseManager.Execute(connection, null,
+                "INSERT INTO Users (Username, Email, PasswordHash, CreatedAt) VALUES ('ömer', 'x@test.com', @hash, '')",
+                ("@hash", PasswordHelper.HashPassword(otherPassword)));
+
+        Assert.Equal(first.UserId, Authentication.Login("Ömer", Password)!.UserId);
+        User second = Authentication.Login("ömer", otherPassword)!;
+        Assert.Equal("ömer", second.Username);
+        Assert.NotEqual(first.UserId, second.UserId);
+        Assert.Null(Authentication.Login("ömer", "yanlisSifre"));
+    }
+
     [Fact]
     public void Yanlis_sifre_ve_olmayan_kullanici_reddedilir()
     {

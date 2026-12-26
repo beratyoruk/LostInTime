@@ -101,7 +101,7 @@ yazı tipleridir (Segoe UI, Georgia, Segoe simgeleri).
    render alındı.
 9. **Hareketli parçalar.** Kitap, ayna, disk, taş, dişli ve Tik'in animasyonları kare kare çekildi.
 10. **Sesler.** Efektler, kitap notaları ve müzik üretildi.
-11. **Test ve temizlik.** 67 test yazıldı, eski sürümün dosyaları projeden çıkarıldı, README güncellendi.
+11. **Test ve temizlik.** Testler yazıldı, eski sürümün dosyaları projeden çıkarıldı, README güncellendi.
 
 ---
 
@@ -174,9 +174,11 @@ LoginForm ──User──► MainMenuForm ──User──► LevelSelectForm �
 
 `BaseForm.cs` içindeki bu metot yeni formu eskisinin yerinde ve boyutunda açar. Yeni form saydamdan görünür hâle
 gelir, tamamen görününce eski form kapanır. Böylece geçişte ekran yanıp sönmez. `_isNavigating` değişkeni çift
-tıklamada iki form açılmasını önler.
+tıklamada iki form açılmasını önler. Bölüm seçme ekranı da aynı bilgiye (`IsNavigating`) bakar ve çift tıklamanın
+ikincisini yok sayar.
 
 Pencere X ile kapatılırsa `_isNavigating` false kalır. `OnFormClosed` bunu görür ve `Application.Exit()` çağırır.
+Mesaj kutusu gibi `ShowDialog` ile açılan pencereler (`Modal`) kapanınca program kapanmaz.
 
 ### `GameForm` nasıl çalışır?
 
@@ -242,6 +244,17 @@ foreach (var (name, value) in parameters)
 
 Servisler üç kısa metot kullanır: `Query` (liste döndürür), `Scalar` (tek değer), `Execute` (ekleme, güncelleme,
 silme). Bağlantılar `using` ile açıldığı için iş bitince kendiliğinden kapanır.
+
+### Kullanıcı adında büyük/küçük harf
+
+"Ömer" ve "ömer" aynı kullanıcıdır. SQLite'ın `COLLATE NOCASE` karşılaştırması yalnızca A-Z harflerini eşitlediği için
+Türkçe harflerde yetmez. Bu yüzden `DatabaseManager`, `IsSameName` adlı bir C# metodunu SQLite'a tanıtır ve sorgular
+onu kullanır:
+
+```csharp
+// Services/AuthenticationService.cs
+SELECT UserId FROM Users WHERE IsSameName(Username, @name)
+```
 
 ### Şifreler
 
@@ -748,14 +761,14 @@ Diğer yardımcılar: `ImageHelper` (resim yükleme), `AppConfig` (App.config ok
 
 ## 16. Testler
 
-`LostInTime.Tests` projesinde 67 test vardır ve son çalıştırmada hepsi geçti.
+`LostInTime.Tests` projesinde 81 test vardır ve son çalıştırmada hepsi geçti.
 
 | Dosya | Test | Ne deniyor? |
 |---|---|---|
 | `PuzzleTests` | 6 | Bulmaca kuralları, her bulmacanın çözülebilmesi |
-| `ServiceTests` | 32 | Kayıt, giriş, SQL Injection denemesi, puan, kilitler, dosyalar, eski sürümden geçiş |
+| `ServiceTests` | 41 | Kayıt, giriş, SQL Injection denemesi, puan, kilitler, dosyalar, eski sürümden geçiş |
 | `SceneTests` | 15 | Beş bölümün baştan sona oynanması, kaldığı yerden devam, çizim hızı |
-| `UiTests` | 14 | Gerçek pencereler: giriş, oyun, menüler, ayarlar, grafikler, taşan yazılar |
+| `UiTests` | 19 | Gerçek pencereler: giriş, oyun, menüler, çift tıklama, ayarlar, grafikler, taşan yazılar |
 
 `TestBase` her test için geçici bir klasör ve boş bir veritabanı oluşturur; gerçek hesaplara dokunulmaz.
 `ScenePlayer` sahneyi pencere açmadan oynatır, `UiRunner` gerçek formları açıp düğmelere basar.

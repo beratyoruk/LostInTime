@@ -227,6 +227,11 @@ public partial class GameForm : BaseForm
     private void btnMenu_Click(object sender, EventArgs e)
     {
         sceneView.IsPaused = true; // soru sorulurken pil azalmasın
+        if (_session.IsBatteryEmpty)
+        {
+            FinishGame(); // pil bittiyse kaydedilecek oyun kalmadı; animasyon beklenmeden sonuca geçilir
+            return;
+        }
         bool leave = MessageForm.Ask(this, "Ana menüye dön",
             "Oyun kaydedilecek. Daha sonra bu bulmacadan devam edebilirsin.", "Kaydet ve Çık", "Oyuna Dön");
         if (leave)

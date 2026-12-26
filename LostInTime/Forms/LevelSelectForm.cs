@@ -44,15 +44,19 @@ public partial class LevelSelectForm : BaseForm
 
     private void LevelCard_PlayClicked(object sender, Level level)
     {
+        if (IsNavigating)
+            return; // çift tıklamanın ikincisi: oyun zaten açılıyor
         try
         {
             SaveGame? save = FileService.LoadSave(_user);
             if (save is not null && save.LevelId == level.LevelId)
             {
-                bool restart = MessageForm.Ask(this, "Yarım kalan oyun",
+                bool? restart = MessageForm.Choose(this, "Yarım kalan oyun",
                     "Bu bölümde yarım kalan bir oyunun var. Kaldığın yerden devam edebilir veya baştan başlayabilirsin.",
                     "Baştan Başla", "Devam Et");
-                GameSession? session = restart ? null : new GameService().ResumeGame(_user);
+                if (restart is null)
+                    return; // soru cevaplanmadan kapatıldı
+                GameSession? session = restart.Value ? null : new GameService().ResumeGame(_user);
                 if (session is not null)
                 {
                     NavigateTo(new GameForm(session));

@@ -256,6 +256,27 @@ public class UiFlowTests : UiTestBase
     }
 
     [Fact]
+    public void Pil_bittikten_sonra_menu_dugmesi_sonucu_gosterir()
+    {
+        User user = CreateUser();
+        GameSession session = Start(user, 1);
+        session.RemainingSeconds = 0.6;
+        Run(async () =>
+        {
+            new GameForm(session).Show();
+            GameForm game = await WaitForm<GameForm>();
+            await Begin(game);
+            await WaitUntil(() => session.IsBatteryEmpty, "Pil bitmedi");
+            Click(game, "btnMenu"); // Tik'in kapanma animasyonu sürüyor
+            ResultForm result = await WaitForm<ResultForm>();
+            Assert.Equal("Bölüm Başarısız", TextOf(result, "lblTitle"));
+            Click(result, "btnMenu");
+            Assert.False(Find<Button>(await WaitForm<MainMenuForm>(), "btnResume").Enabled);
+        });
+        Assert.False(Scores.GetHistory(user.UserId).Single().IsCompleted); // oyun yalnızca bir kez kaydedildi
+    }
+
+    [Fact]
     public void Fare_ve_klavye_sahneye_ulasir()
     {
         User user = CreateUser();
@@ -408,6 +429,63 @@ public class UiFlowTests : UiTestBase
                 game.Hide();
                 game.Dispose();
             }
+        });
+    }
+
+    [Theory]
+    [InlineData("X")]
+    [InlineData("Esc")]
+    public void Yarim_kalan_oyun_sorusu_kapatilinca_bolum_seciminde_kalinir(string way)
+    {
+        User user = CreateUser();
+        Game.SolveStage(Start(user, 1));
+        Run(async () =>
+        {
+            new LevelSelectForm(user).Show();
+            LevelSelectForm select = await WaitForm<LevelSelectForm>();
+            Click(select, Find<LevelCard>(select, "cardLevel1").PlayButton);
+            MessageForm question = await WaitForm<MessageForm>();
+            if (way == "X")
+                question.Close();
+            else
+                PressKey(question, Keys.Escape);
+            await WaitUntil(() => !Application.OpenForms.OfType<MessageForm>().Any(), "Soru penceresi kapanmadı");
+            await Task.Delay(300); // oyun açılacaksa bu sürede açılır
+            Assert.Equal(new Form[] { select }, Application.OpenForms.Cast<Form>());
+        });
+        Assert.Equal(1, FileService.LoadSave(user)!.StageIndex); // kayıt duruyor
+    }
+
+    [Fact]
+    public void Oyna_dugmesine_cift_tiklamak_oyunu_bir_kez_acar()
+    {
+        User user = CreateUser();
+        Run(async () =>
+        {
+            new LevelSelectForm(user).Show();
+            LevelSelectForm select = await WaitForm<LevelSelectForm>();
+            Button play = Find<LevelCard>(select, "cardLevel1").PlayButton;
+            Click(select, play);
+            Click(select, play); // ilki işlenirken ikincisi sırada bekler
+            GameForm game = await WaitForm<GameForm>();
+            await Task.Delay(500); // program kapanacaksa bu sürede kapanır
+            Assert.Equal(new Form[] { game }, Application.OpenForms.Cast<Form>());
+        });
+    }
+
+    [Fact]
+    public void Sahibi_kapanan_soru_penceresi_programi_kapatmaz()
+    {
+        User user = CreateUser();
+        Run(async () =>
+        {
+            new MainMenuForm(user).Show();
+            MainMenuForm menu = await WaitForm<MainMenuForm>();
+            Click(menu, "btnPlay");
+            Click(menu, "btnExit"); // geçiş sürerken soru açılır, eski form kapanınca o da kapanır
+            LevelSelectForm select = await WaitForm<LevelSelectForm>();
+            await Task.Delay(500);
+            Assert.Equal(new Form[] { select }, Application.OpenForms.Cast<Form>());
         });
     }
 }

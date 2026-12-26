@@ -51,6 +51,11 @@ public class BaseForm : Form
     // ---------------------------------------------------------------- Formlar arası geçiş
 
     /// <summary>
+    /// Başka forma geçiş başladı mı? Bu form yenisi görünene kadar açık kalır ve o sırada hâlâ tıklanabilir.
+    /// </summary>
+    protected bool IsNavigating => _isNavigating;
+
+    /// <summary>
     /// Bu formu kapatıp yenisini aynı konum ve boyutta açar.
     /// Veriler yeni formun kurucusuna (constructor) verilir: NavigateTo(new MainMenuForm(user)).
     /// </summary>
@@ -76,8 +81,9 @@ public class BaseForm : Form
     {
         base.OnFormClosed(e);
         // Başka forma geçilmeden kapatıldıysa (X tuşu veya Çıkış) program biter.
-        // Sahibi olan pencereler (Ayarlar, mesaj kutusu) bunun dışındadır.
-        if (!_isNavigating && Owner is null)
+        // Sahibi olan pencereler (Ayarlar, mesaj kutusu) bunun dışındadır. Sahibi önce kapanırsa
+        // Owner null olur; bu yüzden ShowDialog ile açılıp açılmadığına da (Modal) bakılır.
+        if (!_isNavigating && Owner is null && !Modal)
             Application.Exit();
     }
 

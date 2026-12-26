@@ -66,7 +66,7 @@ public class AuthenticationService
         if (password != passwordRepeat)
             return "Şifreler birbiriyle eşleşmiyor.";
 
-        bool nameTaken = DatabaseManager.Query("SELECT UserId FROM Users WHERE Username = @name",
+        bool nameTaken = DatabaseManager.Query("SELECT UserId FROM Users WHERE IsSameName(Username, @name)",
             reader => reader.GetInt32(0), ("@name", username)).Count > 0;
         return nameTaken ? "Bu kullanıcı adı zaten alınmış." : null;
     }
@@ -74,8 +74,11 @@ public class AuthenticationService
     /// <summary>Bilgiler doğruysa User nesnesini, yanlışsa null döndürür.</summary>
     public User? Login(string username, string password)
     {
-        var row = DatabaseManager.Query(
-            "SELECT UserId, Username, Email, CreatedAt, PasswordHash FROM Users WHERE Username = @name",
+        // Eskiden "Ömer" ve "ömer" ayrı ayrı kaydolabiliyordu. Öyle iki hesap varsa ikisine de girilebilsin
+        // diye bütün eşleşenlere bakılır; tam olarak yazılan ad önce gelir.
+        var rows = DatabaseManager.Query(@"
+            SELECT UserId, Username, Email, CreatedAt, PasswordHash FROM Users
+            WHERE IsSameName(Username, @name) ORDER BY Username = @name DESC",
             reader => (
                 User: new User
                 {
@@ -85,10 +88,8 @@ public class AuthenticationService
                     CreatedAt = DatabaseManager.FromDbDate(reader.GetString(3))
                 },
                 Hash: reader.GetString(4)),
-            ("@name", username.Trim())).FirstOrDefault();
+            ("@name", username.Trim()));
 
-        if (row.User is null || !PasswordHelper.VerifyPassword(password, row.Hash))
-            return null;
-        return row.User;
+        return rows.FirstOrDefault(row => PasswordHelper.VerifyPassword(password, row.Hash)).User;
     }
 }

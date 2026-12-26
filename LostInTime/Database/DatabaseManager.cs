@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using LostInTime.Helpers;
 using LostInTime.Models;
@@ -36,7 +37,21 @@ public static class DatabaseManager
         };
         var connection = new SqliteConnection(builder.ConnectionString);
         connection.Open();
+        // Sorgularda kullanılabilen kendi fonksiyonumuz: WHERE IsSameName(Username, @name)
+        connection.CreateFunction("IsSameName", (string first, string second) => IsSameName(first, second), isDeterministic: true);
         return connection;
+    }
+
+    /// <summary>
+    /// İki kullanıcı adı, büyük/küçük harf farkı sayılmazsa aynı mı? SQLite'ın NOCASE karşılaştırması yalnızca
+    /// A-Z harflerini eşitler; "Ömer" ile "ömer" ayrı ad sayılırdı. Önce Türkçe kurala (I-ı, İ-i), sonra
+    /// İngilizce kurala (I-i) bakılır; böylece "ALI" yazan "ali" de hesabına girebilir.
+    /// </summary>
+    private static bool IsSameName(string first, string second)
+    {
+        CultureInfo turkish = CultureInfo.GetCultureInfo("tr-TR");
+        return first.ToLower(turkish) == second.ToLower(turkish)
+            || string.Equals(first, second, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>Program açılırken bir kez çağrılır: tabloları ve başlangıç verilerini hazırlar.</summary>

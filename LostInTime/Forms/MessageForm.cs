@@ -34,9 +34,30 @@ public partial class MessageForm : BaseForm
     }
 
     /// <summary>İki seçenekli soru. Onay butonuna basılırsa true döner.</summary>
-    public static bool Ask(IWin32Window owner, string title, string message, string confirmText, string cancelText)
+    public static bool Ask(IWin32Window owner, string title, string message, string confirmText, string cancelText) =>
+        Choose(owner, title, message, confirmText, cancelText) == true;
+
+    /// <summary>
+    /// İki butonu da bir seçim olan soru: ilk buton true, ikinci buton false döndürür.
+    /// Pencere X veya Esc ile kapatılırsa hiçbiri seçilmemiştir ve null döner.
+    /// </summary>
+    public static bool? Choose(IWin32Window owner, string title, string message, string firstText, string secondText)
     {
-        using var form = new MessageForm(title, message, confirmText, cancelText);
-        return form.ShowDialog(owner) == DialogResult.OK;
+        using var form = new MessageForm(title, message, firstText, secondText);
+        return form.ShowDialog(owner) switch
+        {
+            DialogResult.OK => true,
+            DialogResult.No => false,
+            _ => null
+        };
+    }
+
+    /// <summary>Esc, X tuşu gibi davranır: seçim yapılmadan pencere kapanır.</summary>
+    protected override bool ProcessDialogKey(Keys keyData)
+    {
+        if (keyData != Keys.Escape)
+            return base.ProcessDialogKey(keyData);
+        DialogResult = DialogResult.Cancel;
+        return true;
     }
 }
